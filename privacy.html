@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DecodeVault Privacy Policy</title>
+<meta name="description" content="DecodeVault privacy policy: offline-first encrypted vault, no ads, no analytics, no developer server. Optional encrypted backup to your own Google Drive using only the drive.file scope.">
+<style>
+:root{--teal:#0b7a75;--teal-dark:#075e5a;--ink:#17252b;--muted:#52666e;--bg:#f4f8f8;--line:#dce8e8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+header{background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:#fff;padding:40px 20px 32px}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+h1{margin:0;font-size:1.9rem;line-height:1.2}.sub{margin:8px 0 0;opacity:.92}
+main{padding:32px 0 48px}h2{margin:30px 0 8px;font-size:1.2rem}
+p,li{color:#2c3e45}ul{padding-left:22px}code{background:#e6f0f0;padding:1px 6px;border-radius:6px;font-size:.92em}
+a{color:var(--teal-dark)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>DecodeVault Privacy Policy</h1>
+    <p class="sub">Last updated: December 26, 2026 · Developer: MicroDecode (Sunny)</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>Short version</h2>
+    <p>DecodeVault is an offline-first privacy vault. Your photos, videos, documents and notes are encrypted on your phone. We do not run a server, we do not collect analytics, we do not show ads, and we do not sell or share your data.</p>
+
+    <h2>What stays on your phone</h2>
+    <ul>
+      <li>Vault files are encrypted on-device (XAES-256-GCM; keys protected by Android Keystore). File names, albums and bookmarks are inside encrypted metadata.</li>
+      <li>Your PIN, password, fake PIN, backup password and recovery key are never stored in plain text. Only salted hashes (Keystore HMAC + Argon2id) are stored.</li>
+      <li>Break-in alert photos (only if you turn it on and grant camera permission) are taken after every wrong PIN attempt and stored encrypted on your phone only. They are never uploaded. If camera permission is off, no photo is taken; the attempt is only noted in the on-device break-in log.</li>
+      <li>App Lock settings (which apps you lock, schedule) are stored encrypted on your phone.</li>
+      <li>Private browser history, cookies and cache are cleared when you leave the browser. Bookmarks you save are stored encrypted in the vault. Files you download in the browser go into the encrypted vault.</li>
+      <li>This version of DecodeVault has no VPN: it does not create a VPN connection and does not route your traffic through any server. If an older version stored a VPN configuration in your vault, it stays encrypted on your phone, excluded from backups, and is not used.</li>
+      <li>Notes on the Notes disguise screen are ordinary local notes and are not encrypted; keep secrets in the vault's encrypted notes.</li>
+    </ul>
+
+    <h2>Google Drive backup (optional, only if you connect it)</h2>
+    <ul>
+      <li>If you connect Google Drive, DecodeVault requests only the <code>https://www.googleapis.com/auth/drive.file</code> scope. With this scope the app can see, create, update and delete only the specific backup files it created itself in your Drive. It cannot see or access your other Drive files.</li>
+      <li>Google user data the app accesses: the encrypted backup files it created (upload, download for restore, update, and delete when you purge), and basic file metadata for those same files (such as file IDs, names, sizes and modification times) so it can find and manage the backup. The connected Google account email is shown in the app so you know which account is connected; it is stored only on your phone.</li>
+      <li>Files are encrypted on your phone before upload, using a separate backup password (at least 10 characters) that you set. The backup password and the encryption key are never uploaded, so Google cannot read your backup, and neither can we. Restoring a backup requires that backup password. Backups made by older versions, before the backup password existed, were protected by your PIN/password only, which is weaker; they stay that way until you make a new backup, so make a fresh backup after updating. The offline recovery key does not open a Drive backup; if you forget the backup password, the backup cannot be restored by anyone, including us.</li>
+      <li>You choose what is backed up: everything, or specific items and albums you select. Nothing is uploaded until you connect Drive and start a backup (or enable automatic backup).</li>
+      <li>We do not transfer, sell, or share Google user data with anyone. There is no developer server: data moves only between your phone and your own Google Drive. Google user data is used only to provide the backup and restore features you asked for, and for no other purpose — no advertising, no profiling, no analytics.</li>
+      <li>DecodeVault's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+      <li>You can disconnect at any time, use "Purge Cloud Backup" in the app to delete the backup from Drive, and revoke the app's access in your Google Account permissions.</li>
+    </ul>
+
+    <h2>Permissions and why</h2>
+    <ul>
+      <li><strong>Photos, videos and documents:</strong> no broad photo-library permission. You pick what to import with Android's system Photo Picker (or the system file picker), which gives DecodeVault access only to the items you select. (On Android 12 and below, listing videos inside the app uses the legacy storage permission, only if you allow it; it is never granted on Android 13+.)</li>
+      <li><strong>Camera:</strong> break-in alert photo after every wrong PIN attempt, only if you enable it and grant the permission. Photos stay encrypted on the phone.</li>
+      <li><strong>Usage Access + Display over other apps:</strong> App Lock — to know when a locked app opens and show the PIN screen over it.</li>
+      <li><strong>Accessibility (optional, off by default):</strong> alternative way for App Lock to notice a locked app opening. It only receives window-change events; it does not read screen content, text, or anything you type.</li>
+      <li><strong>Notifications + foreground service:</strong> App Lock running status.</li>
+      <li><strong>Internet + network state:</strong> Google Drive backup and private browser.</li>
+      <li><strong>Fingerprint/biometric:</strong> unlock with your fingerprint, handled by Android; DecodeVault never sees your fingerprint data.</li>
+      <li><strong>VPN:</strong> no VPN permission or VPN service is used in this version.</li>
+    </ul>
+
+    <h2>Stealth Mode (optional, off by default)</h2>
+    <p>If you turn it on, DecodeVault hides its launcher icon. You return by dialling a secret code you chose and tested first, or by tapping an optional home-screen widget; either way your PIN is still required. The app still appears in Settings &gt; Apps. Stealth Mode collects no data, uses no extra permission, and can be turned off in the app ("Show icon again").</p>
+
+    <h2>What we do NOT do</h2>
+    <ul>
+      <li>No ads, no analytics, no tracking SDKs.</li>
+      <li>No account system; no server of ours receives your files.</li>
+      <li>No SMS, call log or contacts access.</li>
+      <li>Android cloud backup / device transfer of app data is disabled.</li>
+    </ul>
+
+    <h2>Your control</h2>
+    <ul>
+      <li>Delete items permanently in the app (trash auto-deletes after 30 days; permanent delete overwrites file bytes before removal).</li>
+      <li>Purge the Drive backup from inside the app, and disconnect Drive at any time.</li>
+      <li>Uninstalling the app deletes its on-device data. Encrypted Drive backups remain in your Drive until you purge or delete them.</li>
+      <li>If you forget your PIN, password and recovery key, nobody — including us — can recover the vault. That is by design. Separately, if you forget your backup password, a Drive backup cannot be restored.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>DecodeVault is not directed at children under 13.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the updated version will be posted at the same URL with a new date.</p>
+
+    <h2>Contact</h2>
+    <p>MicroDecode (Sunny) — <a href="mailto:sunnymazumderr@gmail.com">sunnymazumderr@gmail.com</a></p>
+
+    <p><a href="index.html">← DecodeVault home page</a> · <a href="terms.html">Terms of Service</a></p>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><p>DecodeVault — crafted by Sunny at MicroDecode.</p></div>
+</footer>
+</body>
+</html>

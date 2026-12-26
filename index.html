@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DecodeVault — Hide. Lock. Backup.</title>
+<meta name="description" content="DecodeVault is an offline-first Android privacy vault by MicroDecode: encrypted photos, videos and documents, App Lock, private browser, and optional encrypted backup to your own Google Drive.">
+<style>
+:root{--teal:#0b7a75;--teal-dark:#075e5a;--ink:#17252b;--muted:#52666e;--bg:#f4f8f8;--card:#fff;--line:#dce8e8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:#fff;padding:56px 20px 48px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:16px}.brand img{width:64px;height:64px;border-radius:14px}
+h1{margin:0;font-size:2.2rem;line-height:1.15}.tag{margin:6px 0 0;opacity:.92}
+main{padding:36px 0 56px}h2{margin:0 0 10px;font-size:1.35rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted)}
+.lead{font-size:1.08rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.links a{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+.links a.secondary{background:#fff;color:var(--teal-dark);border:1px solid var(--teal)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.95rem}
+footer a{color:var(--teal-dark)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="icon-512.png" alt="DecodeVault app icon">
+      <div>
+        <h1>DecodeVault</h1>
+        <p class="tag">Hide. Lock. Backup.</p>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="lead">DecodeVault is an offline-first Android privacy vault by MicroDecode. It keeps your private photos, videos, documents and notes locked with real encryption on your phone — not just a hidden folder. There is no DecodeVault account, no ads, no analytics, and no server of ours.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h3>Encrypted vault</h3>
+        <p>Every file is encrypted on your phone with XAES-256-GCM, a separate random key per file, and the master key protected by Android Keystore. Unlock with a 6-digit PIN, password, fingerprint, or your offline recovery key. Albums, album lock, trash, file shredding, a decoy vault, break-in alert and Stealth Mode are included.</p>
+      </section>
+      <section class="card">
+        <h3>App Lock</h3>
+        <p>Lock other apps with your PIN or fingerprint, with a per-app list and schedule. App Lock uses Usage Access and the overlay permission you grant; it never reads what you type.</p>
+      </section>
+      <section class="card">
+        <h3>Private browser &amp; player</h3>
+        <p>A private browser with tabs, ad/tracker blocking and encrypted bookmarks. History, cookies and cache are cleared when you leave. This version has no VPN: it does not create a VPN connection or route your traffic through any server. Photos and videos are imported with Android's system Photo Picker, so DecodeVault only receives the items you pick — it has no broad photo-library permission.</p>
+      </section>
+      <section class="card">
+        <h3>Google Drive backup (optional)</h3>
+        <p>If you connect Google Drive, DecodeVault backs up to <strong>your own</strong> Drive using only the limited <code>drive.file</code> permission: it can see only the backup files it created, never your other Drive files. Files are encrypted on your phone before upload with a separate backup password (at least 10 characters) that you set; the backup password and key are never uploaded, so Google cannot read your backup and only your backup password can restore it. (Backups made by older versions were protected by PIN/password only; make a fresh backup after updating. The offline recovery key does not open a Drive backup.) Back up everything, or choose specific items and albums.</p>
+      </section>
+    </div>
+
+    <h2>Why DecodeVault asks for Google Drive access</h2>
+    <p>Only for the optional backup above. DecodeVault requests the single <code>https://www.googleapis.com/auth/drive.file</code> scope so it can create, update, download and delete its own encrypted backup files in your Drive. It does not read your other files, does not share your data with anyone, and you can disconnect or purge the backup at any time inside the app. Full details are in the privacy policy.</p>
+
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a class="secondary" href="terms.html">Terms of Service</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>DecodeVault is crafted by Sunny at MicroDecode.<br>
+    Contact: <a href="mailto:sunnymazumderr@gmail.com">sunnymazumderr@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
